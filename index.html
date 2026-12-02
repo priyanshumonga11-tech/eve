@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Eve ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        #intro {
+            background: #000000;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #startBtn {
+            background: transparent;
+            border: none;
+            color: #ff1744;
+            font-size: 100px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px #ff1744);
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        #intro p {
+            color: white;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        #celebration {
+            display: none;
+            background: #000000;
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .thanks {
+            position: absolute;
+            white-space: nowrap;
+            font-size: clamp(40px, 8vw, 70px);
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px #ff1744;
+            animation: runningText 6s linear infinite;
+        }
+
+        @keyframes runningText {
+            from {
+                transform: translateX(100vw);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: burst 1.8s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(-50%, -50%) scale(0.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(
+                    calc(-50% + var(--x)),
+                    calc(-50% + var(--y))
+                ) scale(1.7);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="intro">
+        <button id="startBtn">♥</button>
+        <p>CLICK TO START</p>
+    </div>
+
+    <div id="celebration">
+
+        <div class="thanks">
+            HAPPYYYY EVEeeee ❤️ HAPPYYYY EVEeeee ❤️ HAPPYYYY EVEeeee ❤️
+        </div>
+
+    </div>
+
+    <script>
+
+        const intro = document.getElementById("intro");
+        const celebration = document.getElementById("celebration");
+
+        const hearts = ["❤️", "💗", "💖", "💕", "💘", "🤍", "💓", "💝"];
+
+        function burst(x, y, count) {
+
+            for (let i = 0; i < count; i++) {
+
+                const heart = document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML =
+                    hearts[Math.floor(Math.random() * hearts.length)];
+
+                heart.style.left = x + "px";
+                heart.style.top = y + "px";
+
+                heart.style.fontSize =
+                    (18 + Math.random() * 28) + "px";
+
+                heart.style.setProperty(
+                    "--x",
+                    (Math.random() - 0.5) * 380 + "px"
+                );
+
+                heart.style.setProperty(
+                    "--y",
+                    (Math.random() - 0.5) * 380 + "px"
+                );
+
+                celebration.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 1900);
+            }
+        }
+
+        document.getElementById("startBtn").addEventListener("click", function() {
+
+            intro.style.display = "none";
+
+            celebration.style.display = "flex";
+
+            burst(
+                window.innerWidth / 2,
+                window.innerHeight / 2,
+                100
+            );
+
+            setInterval(function() {
+
+                burst(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight,
+                    18
+                );
+
+            }, 350);
+
+        });
+
+        celebration.addEventListener("click", function(event) {
+
+            burst(event.clientX, event.clientY, 45);
+
+        });
+
+    </script>
+
+</body>
+</html>
